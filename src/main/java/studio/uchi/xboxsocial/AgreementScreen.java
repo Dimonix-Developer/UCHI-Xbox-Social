@@ -9,7 +9,6 @@ import net.minecraft.network.chat.Component;
 import java.net.URI;
 
 public final class AgreementScreen extends Screen {
-    private static final String MICROSOFT_SIGN_IN = "https://login.live.com/";
     private boolean consentChecked;
     private int panelLeft;
     private int panelTop;
@@ -50,7 +49,7 @@ public final class AgreementScreen extends Screen {
         int buttonColor = consentChecked ? 0xFF0878C9 : 0xFF34485B;
         graphics.fill(panelLeft + 24, buttonY, panelLeft + panelWidth - 24, buttonY + 28, buttonColor);
         graphics.drawCenteredString(font, Component.literal("ПРИНЯТЬ И ВОЙТИ В MICROSOFT"), width / 2, buttonY + 9, 0xFFFFFFFF);
-        graphics.drawCenteredString(font, Component.literal("Откроется официальный сайт Microsoft."), width / 2, panelTop + 216, 0xFF91A4B7);
+        graphics.drawCenteredString(font, Component.literal("Вход откроется через код Microsoft."), width / 2, panelTop + 216, 0xFF91A4B7);
         graphics.drawCenteredString(font, Component.literal("ESC — выйти без согласия"), width / 2, panelTop + 232, 0xFF71869B);
         super.render(graphics, mouseX, mouseY, delta);
     }
@@ -77,8 +76,7 @@ public final class AgreementScreen extends Screen {
             if (!consentChecked) return true;
             UchiXboxSocialClient.acceptAgreement();
             UchiXboxSocialClient.finishScreen();
-            Minecraft.getInstance().setScreen(null);
-            Util.getPlatform().openUri(URI.create(MICROSOFT_SIGN_IN));
+            UchiXboxSocialClient.openMicrosoftLogin();
             return true;
         }
         return super.mouseClicked(mouseX, mouseY, button);
@@ -86,7 +84,7 @@ public final class AgreementScreen extends Screen {
 
     @Override
     public void onClose() {
-        UchiXboxSocialClient.declined();
+        UchiXboxSocialClient.finishScreen();
         super.onClose();
     }
 
