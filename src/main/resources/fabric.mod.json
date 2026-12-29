@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "uchi_xbox_social",
+  "version": "${version}",
+  "name": "UCHI Xbox Social",
+  "description": "Independent social and profile interface for Minecraft Java Edition.",
+  "authors": ["UCHI STUDIOS"],
+  "contact": {
+    "homepage": "https://dimonix-developer.github.io/UCHI-Xbox-Social/",
+    "sources": "https://github.com/Dimonix-Developer/UCHI-Xbox-Social"
+  },
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "studio.uchi.xboxsocial.UchiXboxSocialClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
