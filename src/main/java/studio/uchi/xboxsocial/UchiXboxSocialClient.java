@@ -12,9 +12,18 @@ public final class UchiXboxSocialClient implements ClientModInitializer {
     public void onInitializeClient() {
         agreementAccepted = AgreementStore.isAccepted();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (!agreementAccepted && !screenShown && client.screen == null && client.player != null) {
+            if (client.player == null) {
+                screenShown = false;
+                return;
+            }
+
+            if (!screenShown && client.screen == null) {
                 screenShown = true;
-                client.setScreen(new AgreementScreen());
+                if (agreementAccepted) {
+                    client.setScreen(new MicrosoftLoginScreen());
+                } else {
+                    client.setScreen(new AgreementScreen());
+                }
             }
         });
     }
@@ -24,11 +33,12 @@ public final class UchiXboxSocialClient implements ClientModInitializer {
         AgreementStore.setAccepted(true);
     }
 
-    static void declined() {
-        screenShown = false;
-    }
-
     static void finishScreen() {
         screenShown = true;
+    }
+
+    static void openMicrosoftLogin() {
+        Minecraft client = Minecraft.getInstance();
+        client.setScreen(new MicrosoftLoginScreen());
     }
 }
