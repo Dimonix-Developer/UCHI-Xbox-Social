@@ -11,6 +11,7 @@ base {
 }
 
 repositories {
+    maven { url = "https://maven.fabricmc.net/" }
     mavenCentral()
 }
 
@@ -19,6 +20,9 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // Bundle MinecraftAuth and its runtime dependencies inside the mod JAR.
+    include(implementation("net.raphimc:MinecraftAuth:5.0.2"))
 }
 
 processResources {
